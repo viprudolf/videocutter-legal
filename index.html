@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VideoCutter — stream highlights to short videos</title>
+<link rel="icon" href="icon-1024.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon-1024.png" alt="VideoCutter icon" width="96" height="96">
+    <h1>VideoCutter</h1>
+    <p class="lead">A Windows desktop app that turns long stream recordings into vertical short videos
+      and lets the creator post them to their own TikTok, YouTube and Instagram accounts.</p>
+  </header>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Finds the best moments in a stream recording (fights, kills, funny reactions, whole stories) and cuts them into clips.</li>
+    <li>Builds a 9:16 frame (webcam on top, gameplay below), removes silent pauses and adds subtitles.</li>
+    <li>Shows the clips in a review window where the creator watches, trims, picks a caption and decides what to publish.</li>
+  </ul>
+
+  <h2>How VideoCutter uses TikTok</h2>
+  <ol>
+    <li>The creator clicks <b>“Войти в TikTok”</b> (Log in to TikTok) in the clip window and signs in with
+      <b>Login Kit</b> in their browser. The app reads only the basic profile (<code>user.info.basic</code>) and
+      shows the nickname of the account the clip will be posted to.</li>
+    <li>The creator selects a clip, writes the caption, chooses who can view the video (no default value —
+      the options come from the creator info TikTok returns), decides whether to allow comments, duets and
+      stitches (all off by default), and can disclose commercial content (“Your brand” / “Branded content”).
+      The text “By posting, you agree to TikTok’s Music Usage Confirmation” is shown above the buttons.</li>
+    <li><b>“Опубликовать в TikTok”</b> (Post to TikTok) posts the clip with the <b>Content Posting API</b>
+      (<code>video.publish</code>, Direct Post).
+      <b>“Отправить черновик в TikTok”</b> (Send draft to TikTok) uploads it to the creator’s TikTok inbox as a
+      draft to edit and post in the TikTok app (<code>video.upload</code>).</li>
+    <li>Nothing is ever posted automatically: every upload starts with the creator’s click and confirmation.</li>
+  </ol>
+
+  <p class="links">
+    <a href="terms.html">Terms of Service</a> ·
+    <a href="privacy.html">Privacy Policy</a> ·
+    <a href="https://github.com/viprudolf/videocutter-legal/issues">Contact</a>
+  </p>
+</main>
+</body>
+</html>
